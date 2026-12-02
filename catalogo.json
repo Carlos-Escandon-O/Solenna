@@ -120,33 +120,33 @@
     "recortar": false
   },
   {
-    "id": "p13",
-    "nombre": "Anillo Dorado Cálido",
+    "id": "r13",
+    "nombre": "Anillo Aro Dorado",
     "tipo": "anillo",
     "cat": "oro",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-13-pulsera-dorada-calida.png",
+    "src": "assets/anillo-aro-dorado-girado.png",
     "recortar": false
   },
   {
-    "id": "p14",
-    "nombre": "Anillo Plateado Suave",
+    "id": "r14",
+    "nombre": "Anillo Doble Corazón",
     "tipo": "anillo",
     "cat": "plata",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-14-pulsera-plateada-suave.png",
+    "src": "assets/anillo-doble-corazon-plata.png",
     "recortar": false
   },
   {
-    "id": "p15",
-    "nombre": "Anillo Cobre",
+    "id": "r15",
+    "nombre": "Anillo Ojo de Tigre",
     "tipo": "anillo",
-    "cat": "oro",
+    "cat": "piedras",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-15-pulsera-cobre.png",
+    "src": "assets/anillo-ojo-de-tigre.png",
     "recortar": false
   },
   {
@@ -160,43 +160,43 @@
     "recortar": false
   },
   {
-    "id": "c17",
-    "nombre": "Pulsera Negra Minimalista",
+    "id": "p17",
+    "nombre": "Pulsera Cuentas Negras",
     "tipo": "pulsera",
     "cat": "piedras",
     "precio": 180,
     "stock": 1,
-    "src": "assets/pieza-17-collar-negro-minimalista.png",
+    "src": "assets/pulsera-cuentas-negras.png",
     "recortar": false
   },
   {
-    "id": "p18",
-    "nombre": "Anillo Cobre Naranja",
+    "id": "r18",
+    "nombre": "Anillo Piedra Ámbar",
     "tipo": "anillo",
-    "cat": "oro",
+    "cat": "piedras",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-18-pulsera-cobre-naranja.png",
+    "src": "assets/anillo-piedra-ambar.png",
     "recortar": false
   },
   {
-    "id": "p19",
-    "nombre": "Anillo Marrón",
+    "id": "r19",
+    "nombre": "Anillo Piedra Crema",
     "tipo": "anillo",
-    "cat": "oro",
+    "cat": "piedras",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-19-pulsera-marron.png",
+    "src": "assets/anillo-piedra-crema.png",
     "recortar": false
   },
   {
-    "id": "p20",
-    "nombre": "Anillo Café",
+    "id": "r20",
+    "nombre": "Anillo Piedra Negra",
     "tipo": "anillo",
-    "cat": "oro",
+    "cat": "piedras",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-20-pulsera-cafe.png",
+    "src": "assets/anillo-piedra-negra.png",
     "recortar": false
   },
   {
@@ -210,13 +210,13 @@
     "recortar": false
   },
   {
-    "id": "p22",
-    "nombre": "Anillo Ámbar",
+    "id": "r22",
+    "nombre": "Anillo Amatista",
     "tipo": "anillo",
-    "cat": "oro",
+    "cat": "piedras",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-22-pulsera-ambar.png",
+    "src": "assets/anillo-amatista.png",
     "recortar": false
   },
   {
@@ -230,13 +230,13 @@
     "recortar": false
   },
   {
-    "id": "p24",
-    "nombre": "Anillo Coral",
+    "id": "r24",
+    "nombre": "Anillo Piedra Roja",
     "tipo": "anillo",
     "cat": "piedras",
     "precio": 100,
     "stock": 1,
-    "src": "assets/pieza-24-pulsera-coral.png",
+    "src": "assets/anillo-piedra-roja.png",
     "recortar": false
   },
   {
@@ -250,13 +250,13 @@
     "recortar": false
   },
   {
-    "id": "c26",
-    "nombre": "HDMI",
-    "tipo": "collar",
-    "cat": "piedras",
+    "id": "r26",
+    "nombre": "Anillo Perla Clara",
+    "tipo": "anillo",
+    "cat": "perlas",
     "precio": 100,
     "stock": 1,
-    "src": "assets/hdmi-859888.png",
+    "src": "assets/anillo-perla-clara.png",
     "recortar": false
   }
 ]

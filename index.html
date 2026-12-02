@@ -11,7 +11,7 @@
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap');
   :root{
     --paper:#f6f1e7; --paper-2:#efe8dc; --stone:#e4dccd;
-    --ink:#231f1a; --ink-soft:#4a4338; --muted:#8b8172;
+    --ink:#231f1a; --ink-soft:#4a4338; --muted:#6f6657;
     --line:#d8cfbe; --gold:#a9894f; --gold-deep:#7c6236;
     --stage:#211e19; --stage-line:#332d25;
     --serif:'Cormorant Garamond',Georgia,serif;
@@ -28,6 +28,19 @@
   button,input,select{font:inherit}
   a{color:inherit}
   .hidden{display:none!important}
+  /* Foco siempre visible, también sobre el escenario oscuro. */
+  :focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+  #stage button:focus-visible,.stage button:focus-visible{outline-color:#c9a45f}
+  .skip-link{
+    position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;
+    background:var(--paper);border:1px solid var(--ink);color:var(--ink);
+    font-size:12px;text-decoration:none;
+  }
+  .skip-link:focus{top:12px}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
 
   /* ---------- Cabecera ---------- */
   .site-header{
@@ -44,13 +57,15 @@
   }
   .header-links{justify-self:end;display:flex;align-items:center;gap:24px}
   .text-link{
+    display:inline-flex;align-items:center;min-height:44px;
     font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
     padding-bottom:3px;border-bottom:1px solid transparent;color:var(--ink-soft);
   }
-  .text-link:hover{border-color:var(--gold);color:var(--ink)}
-  .ig-mini{width:23px;height:23px;display:block;transition:opacity .16s}
+  .text-link:hover{border-color:var(--gold-deep);color:var(--ink)}
+  .ig-mini{width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:opacity .16s}
+  .ig-mini svg{width:23px;height:23px}
   .ig-mini:hover{opacity:.7}
-  .ig-mini svg{width:100%;height:100%;display:block}
+  .ig-mini svg{display:block}
 
   /* ---------- Composición ---------- */
   .workspace{
@@ -65,7 +80,7 @@
     margin-bottom:20px;
   }
   .intro .num{
-    font-family:var(--serif);font-size:13px;letter-spacing:.08em;color:var(--gold);
+    font-family:var(--serif);font-size:13px;letter-spacing:.08em;color:var(--gold-deep);
     border-right:1px solid var(--line);padding-right:16px;white-space:nowrap;
   }
   .intro h2{
@@ -116,7 +131,7 @@
   .placeholder .btn:hover{background:#c9a45f;color:#201b15}
   .fs-btn{
     position:absolute;right:14px;bottom:14px;z-index:3;
-    width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;display:flex;align-items:center;justify-content:center;
     border:1px solid rgba(255,255,255,.22);background:transparent;color:#e8ddc9;
     font-size:17px;line-height:1;cursor:pointer;transition:border-color .16s,color .16s;
   }
@@ -143,7 +158,7 @@
 
   .tabs{display:flex;border-bottom:1px solid var(--line)}
   .tab{
-    flex:1;padding:10px 4px;border:0;border-bottom:2px solid transparent;
+    flex:1;min-height:44px;padding:10px 4px;border:0;border-bottom:2px solid transparent;
     background:transparent;color:var(--muted);font-size:12px;letter-spacing:.06em;
     cursor:pointer;transition:color .16s,border-color .16s;
   }
@@ -151,7 +166,7 @@
   .tab.active{color:var(--ink);border-color:var(--gold)}
   .chips{display:flex;flex-wrap:wrap;column-gap:20px;border-bottom:1px solid var(--line)}
   .chip{
-    padding:8px 0 10px;border:0;border-bottom:2px solid transparent;background:transparent;
+    min-height:44px;padding:8px 2px 10px;border:0;border-bottom:2px solid transparent;background:transparent;
     color:var(--muted);font-size:12px;cursor:pointer;transition:color .16s,border-color .16s;
   }
   .chip:hover{color:var(--ink)}
@@ -159,7 +174,7 @@
 
   .row{
     display:grid;grid-template-columns:98px 1fr;gap:12px;align-items:center;
-    padding:9px 0;border-bottom:1px solid #e8e0d2;
+    min-height:44px;padding:9px 0;border-bottom:1px solid #e8e0d2;
   }
   .row label{
     font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
@@ -194,7 +209,8 @@
   .pieza .meta{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
   .pieza .price{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px}
   .pieza .stock{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin-top:2px}
-  .pieza.agotada{opacity:.5}
+  /* Sin opacity: el texto agotado debe seguir legible (≥4.5:1). */
+  .pieza.agotada b,.pieza.agotada .meta,.pieza.agotada .price{color:var(--muted)}
   .pieza.agotada .stock{color:#a34a42}
 
   /* ---------- Botones y estados ---------- */
@@ -229,7 +245,7 @@
     border-top:1px solid var(--line);text-align:center;padding:22px 18px 30px;
     font-size:10px;letter-spacing:.12em;color:var(--muted);
   }
-  footer a{text-decoration:none;border-bottom:1px solid transparent}
+  footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid transparent}
   footer a:hover{border-color:var(--gold)}
   .mobile-bar{display:none}
 
@@ -244,6 +260,7 @@
     .brand{font-size:46px}
     .header-links{gap:16px}
     .workspace{padding:22px 16px calc(120px + env(safe-area-inset-bottom));display:block}
+    html{scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     .intro{grid-template-columns:1fr;gap:0;margin-bottom:16px}
     .intro .num{display:none}
     .intro h2{font-size:34px}
@@ -281,18 +298,20 @@
     }
     .mb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .mb-row + .mb-row{margin-top:8px}
-    .mb-adjust{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+    .mb-adjust{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;min-height:44px;font-size:11px;color:var(--muted)}
     .mb-adjust span{min-width:16px;text-align:center;font-size:13px;color:var(--ink-soft)}
     .mb-adjust input[type=range]{min-width:0}
     .mb-center{
-      padding:10px;border:1px solid var(--line);border-radius:0;background:transparent;
+      min-height:44px;padding:10px;border:1px solid var(--line);border-radius:0;background:transparent;
       color:var(--ink);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
     }
-    footer{padding:18px 16px 24px;line-height:1.9}
+    footer{padding:18px 16px calc(120px + env(safe-area-inset-bottom));line-height:1.9}
   }
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
 
 <header class="site-header">
   <a class="brand" href="./" aria-label="Solenna, inicio">Solenna</a>
@@ -303,7 +322,7 @@
   </div>
 </header>
 
-<main class="workspace">
+<main class="workspace" id="main">
   <section class="viewer-col">
     <div class="intro">
       <span class="num">01 / Espejo</span>
@@ -315,17 +334,17 @@
 
     <section class="stage" aria-label="Vista previa de la joya">
       <video id="video" playsinline autoplay muted></video>
-      <canvas id="canvas" width="900" height="1200"></canvas>
+      <canvas id="canvas" width="900" height="1200" role="img" aria-label="Vista previa del probador sin joya seleccionada"></canvas>
       <div class="stage-top">
-        <div class="cam-state" id="camState">Cámara sin activar</div>
-        <div class="counter" id="counter">Cargando…</div>
+        <div class="cam-state" id="camState" role="status" aria-live="polite" aria-atomic="true">Cámara sin activar</div>
+        <div class="counter" id="counter" role="status" aria-live="polite" aria-atomic="true">Cargando…</div>
       </div>
       <div class="pieza-activa" id="piezaActiva"></div>
       <div class="placeholder" id="placeholder">
         <svg class="ph-mark" viewBox="0 0 64 64" id="phIcon" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 12a20 20 0 0 1 0 40"/><circle cx="32" cy="11" r="3"/><circle cx="32" cy="53" r="3"/></svg>
         <h2 id="phTitle">Pruébate en Solenna</h2>
         <p id="phText">Activa tu cámara para ver cómo te quedan aretes, collares, anillos y pulseras en tiempo real.</p>
-        <button class="btn" id="startBtn">Activar cámara</button>
+        <button class="btn" id="startBtn" disabled>Activar cámara</button>
       </div>
       <button class="fs-btn" id="fsBtn" title="Ver en pantalla completa" aria-label="Ver en pantalla completa">⛶</button>
     </section>
@@ -339,29 +358,30 @@
   <aside class="panel">
     <section class="panel-section">
       <div class="section-head"><h3>Modo</h3><span>Privado</span></div>
-      <div class="tabs" id="modoTabs">
-        <button class="tab active" data-modo="camara">Cámara en vivo</button>
-        <button class="tab" data-modo="foto">Mi foto</button>
+      <div class="tabs" id="modoTabs" role="group" aria-label="Modo del probador">
+        <button class="tab active" data-modo="camara" aria-pressed="true">Cámara en vivo</button>
+        <button class="tab" data-modo="foto" aria-pressed="false">Mi foto</button>
       </div>
       <div id="photoRow" style="display:none;margin-top:14px">
-        <input type="file" id="photoInput" accept="image/*">
+        <label for="photoInput" class="hint" style="margin:0">Elige tu foto</label>
+        <input type="file" id="photoInput" accept="image/*" aria-describedby="photoHint">
         <div class="btn-row">
           <button class="btn secondary" id="cambiarFotoBtn" type="button">Cambiar foto</button>
           <button class="btn secondary" id="quitarFotoBtn" type="button">Quitar foto</button>
         </div>
-        <p class="hint">Puedes usar una foto guardada si prefieres no abrir la cámara. La imagen se queda en este navegador.</p>
+        <p class="hint" id="photoHint">Puedes usar una foto guardada si prefieres no abrir la cámara. La imagen se queda en este navegador.</p>
       </div>
-      <p class="status" id="status"></p>
+      <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
 
     <section class="panel-section">
       <div class="section-head"><h3>La selección</h3><span>Colección real</span></div>
-      <div class="chips" id="filtros">
-        <button class="chip active" data-filtro="todos">Todas</button>
-        <button class="chip" data-filtro="oro">Oro</button>
-        <button class="chip" data-filtro="plata">Plata</button>
-        <button class="chip" data-filtro="perlas">Perlas</button>
-        <button class="chip" data-filtro="piedras">Piedras</button>
+      <div class="chips" id="filtros" role="group" aria-label="Filtrar por material">
+        <button class="chip active" data-filtro="todos" aria-pressed="true">Todas</button>
+        <button class="chip" data-filtro="oro" aria-pressed="false">Oro</button>
+        <button class="chip" data-filtro="plata" aria-pressed="false">Plata</button>
+        <button class="chip" data-filtro="perlas" aria-pressed="false">Perlas</button>
+        <button class="chip" data-filtro="piedras" aria-pressed="false">Piedras</button>
       </div>
       <div class="row">
         <label for="orden">Orden</label>
@@ -377,11 +397,11 @@
 
     <section class="panel-section">
       <div class="section-head"><h3>Ajuste de la pieza</h3><span id="ajustePieza"></span></div>
-      <div class="tabs" id="tipoTabs">
-        <button class="tab active" data-tipo="aretes">Aretes</button>
-        <button class="tab" data-tipo="collar">Collar</button>
-        <button class="tab" data-tipo="anillo">Anillo</button>
-        <button class="tab" data-tipo="pulsera">Pulsera</button>
+      <div class="tabs" id="tipoTabs" role="group" aria-label="Tipo de joya">
+        <button class="tab active" data-tipo="aretes" aria-pressed="true">Aretes</button>
+        <button class="tab" data-tipo="collar" aria-pressed="false">Collar</button>
+        <button class="tab" data-tipo="anillo" aria-pressed="false">Anillo</button>
+        <button class="tab" data-tipo="pulsera" aria-pressed="false">Pulsera</button>
       </div>
       <div class="row" id="dedoRow" style="display:none">
         <label for="dedo">Dedo</label>
@@ -407,11 +427,11 @@
       </div>
       <button class="btn whatsapp" id="waBtn" style="margin-top:8px"><svg class="wa-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.5 2 2.1 6.4 2.1 11.94c0 1.75.46 3.46 1.34 4.96L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.54 0 10.04-4.5 10.04-10.04 0-2.68-1.04-5.2-2.93-7.09A9.95 9.95 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.81.83-3.03-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.53 3.69-8.21 8.23-8.21 2.2 0 4.27.86 5.82 2.42a8.16 8.16 0 0 1 2.41 5.81c0 4.53-3.69 8.2-8.23 8.2Zm4.5-6.14c-.25-.13-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.04-.39-1.99-1.23-.73-.65-1.23-1.46-1.37-1.71-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.02 2.6c.13.16 1.76 2.69 4.26 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.23-.16-.48-.29Z"/></svg><span id="waLabel">Pedir esta joya por WhatsApp</span></button>
       <a class="btn instagram" href="https://www.instagram.com/solennamx/" target="_blank" rel="noopener" style="margin-top:8px"><svg class="ig-logo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".52" stop-color="#d62976"/><stop offset=".76" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#igGradB)"/><rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.1" cy="6.9" r="1.3" fill="#fff"/></svg>Síguenos en Instagram</a>
-      <div class="result" id="result">
+      <div class="result" id="result" role="status" aria-live="polite" aria-atomic="true">
         <img id="resultImg" alt="Tu prueba">
         <a class="btn" id="download" download="solenna-prueba.png">Descargar imagen</a>
       </div>
-      <p class="status" id="cardStatus"></p>
+      <p class="status" id="cardStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
   </aside>
 </main>
@@ -429,6 +449,8 @@
 
 <footer>Solenna · Joyería contemporánea · <a href="https://www.instagram.com/solennamx/" target="_blank" rel="noopener">Instagram</a> · <a href="admin.html">Administración</a></footer>
 
+<!-- Número inyectado al publicar. No se versiona: ver .gitignore y el workflow. -->
+<script src="config.runtime.js"></script>
 <script type="module">
 import { FaceLandmarker, HandLandmarker, PoseLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
 
@@ -488,14 +510,19 @@ const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmar
 const POSE_MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
 
 /* ============================================================
-   CONFIGURACIÓN DEL NEGOCIO  ← edita aquí
+   CONFIGURACIÓN DEL NEGOCIO
    ------------------------------------------------------------
-   WHATSAPP: código país + número, sin "+" ni espacios. Cuando empiece con
-   521000 el botón solo copia el texto al portapapeles (modo demo).
+   WHATSAPP: el número NO vive en este archivo. El workflow de Pages lo
+   inyecta en `config.runtime.js` desde el Actions Secret SOLENNA_WHATSAPP.
+   Si no hay secreto (por ejemplo en local), se usa 521000… y el botón abre
+   WhatsApp sin número: muestra el selector de contacto con el mensaje listo.
    BASE_PRUEBAS_REALES_POR_PIEZA: solo conteos REALMENTE documentados.
    Ejemplo: { a1: 2, c3: 1 }. Nunca inventar: es publicidad engañosa.
    ============================================================ */
-const WHATSAPP = "[REDACTED]";         // 52 + 55 3975 3964
+const numeroInyectado = window.__SOLENNA_WHATSAPP__;
+const WHATSAPP = (typeof numeroInyectado === 'string' && /^\d{8,15}$/.test(numeroInyectado))
+  ? numeroInyectado
+  : "521000000000"; // modo demo: copiar mensaje, sin número real
 const BASE_PRUEBAS_REALES_POR_PIEZA = {};
 /* ============================================================ */
 
@@ -513,6 +540,9 @@ const counterEl = document.getElementById('counter');
    instancia, por eso hay dos juegos. */
 let faceLandmarker, handLandmarker, poseLandmarker, faceImg, handImg, poseImg, imgModelsPromise;
 let ready = false, looping = false, lastTime = 0;
+/* La subida de fotos es asíncrona: el token hace que gane siempre el archivo
+   elegido último, y `fotoUrl` se revoca para no retener blobs en memoria. */
+let fotoToken = 0, fotoUrl = null;
 
 /* Memoria temporal de seguimiento. Se reinicia al cambiar de modo, de foto o
    al quitar la foto para evitar "saltos" de una imagen a otra. */
@@ -675,8 +705,15 @@ cargarAjustes(state.pieza);
  */
 function armarCatalogo(datos){
   if (!Array.isArray(datos) || !datos.length) return;
-  CATALOGO = datos.map(p => ({ ...p, img: loadImg(p.src || jewelSVG(p.tipo, p.cat)) }));
-  state.pieza = CATALOGO[0];
+  // El JSON puede llegar después de que el usuario ya eligió una pieza del
+  // catálogo de respaldo: conservar esa selección si el ID sigue existiendo.
+  const idActual = state.pieza && state.pieza.id;
+  // Solo aceptar imágenes locales de `assets/`: un JSON manipulado no debe
+  // cargar imágenes de otro sitio ni meter enlaces ajenos en el WhatsApp.
+  const seguros = datos.filter(p => !p.src || /^assets\/[A-Za-z0-9._-]+$/.test(p.src));
+  if (!seguros.length) return;
+  CATALOGO = seguros.map(p => ({ ...p, img: loadImg(p.src || jewelSVG(p.tipo, p.cat)) }));
+  state.pieza = CATALOGO.find(p => p.id === idActual) || CATALOGO[0];
   state.tipo = state.pieza.tipo;
   cargarAjustes(state.pieza);
   pintarGrid();
@@ -772,6 +809,7 @@ async function initModels(){
   ]);
   ready = true;
   document.getElementById('startBtn').disabled = false;
+  document.getElementById('startBtn').textContent = 'Activar cámara';
   setStatus('Listo. Activa tu cámara cuando quieras.');
   if (state.modo === 'camara' && !state.cameraOn) setCamState('Cámara sin activar');
   // El modelo de postura se carga aparte: si falla, los collares usan la cara como respaldo
@@ -788,7 +826,9 @@ function ensureImageModels(){
       buildLandmarker(FaceLandmarker, FACE_MODEL, { numFaces:1 }, 'IMAGE'),
       buildLandmarker(HandLandmarker, HAND_MODEL, { numHands:2, minHandDetectionConfidence:0.35, minHandPresenceConfidence:0.35, minTrackingConfidence:0.35 }, 'IMAGE'),
       buildLandmarker(PoseLandmarker, POSE_MODEL, { numPoses:1 }, 'IMAGE').catch(() => null)
-    ]).then(([f,h,p]) => { faceImg = f; handImg = h; poseImg = p; });
+    ]).then(([f,h,p]) => { faceImg = f; handImg = h; poseImg = p; })
+      // Si falla la descarga, limpiar la cache para permitir otro intento.
+      .catch(e => { imgModelsPromise = null; throw e; });
   }
   return imgModelsPromise;
 }
@@ -1121,6 +1161,7 @@ function pintarSobre(faces, hands, poses){
    estrictamente crecientes entre detecciones. */
 function loop(){
   if (state.modo !== 'camara' || !state.cameraOn){ looping = false; return; }
+  looping = true; // evita que un segundo clic inicie otro ciclo de animación
   if (video.readyState >= 2){
     frameSource = video;
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -1154,12 +1195,18 @@ function renderPhoto(){
     const hombros = state.tipo === 'collar' ? hombrosEstables(posesFoto()) : null;
     pintarSobre(faces, null, hombros);
   }
+  ocultarResultado();
+}
+/** Oculta la captura anterior y su botón de compartir: shares siempre va con
+    la foto mostrada, nunca con un canvas que ya cambió. */
+function ocultarResultado(){
   document.getElementById('result').classList.remove('show');
+  document.getElementById('shareBtn').style.display = 'none';
 }
 /** Se llama después de mover un slider o cambiar de pieza/dedo. */
 function refrescar(){
   if (state.modo === 'foto' && state.photo) renderPhoto();
-  document.getElementById('result').classList.remove('show');
+  ocultarResultado();
 }
 
 /* ---------- UI ----------
@@ -1184,12 +1231,18 @@ function syncControls(){
     document.getElementById('m'+id).value = o[id];
   });
   document.getElementById('dedoRow').style.display = state.tipo==='anillo' ? 'grid' : 'none';
-  document.querySelectorAll('#tipoTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tipo===state.tipo));
+  document.querySelectorAll('#tipoTabs .tab').forEach(b => {
+    const activo = b.dataset.tipo===state.tipo;
+    b.classList.toggle('active', activo);
+    b.setAttribute('aria-pressed', String(activo));
+  });
   const p = state.pieza;
   const agotado = p && p.stock !== undefined && p.stock <= 0;
   const wa = document.getElementById('waBtn');
   wa.disabled = !!agotado;
   document.getElementById('waLabel').textContent = agotado ? 'Pieza agotada' : 'Pedir esta joya por WhatsApp';
+  document.getElementById('canvas').setAttribute('aria-label',
+    p ? `Vista previa con ${p.nombre} en modo ${state.modo==='foto' ? 'foto' : 'cámara'}` : 'Vista previa del probador');
   document.getElementById('piezaActiva').textContent = p ? p.nombre : '';
   document.getElementById('ajustePieza').textContent = '';
   const precio = p ? (p.precio > 0 ? `$${p.precio}` : 'Precio a consulta') : '';
@@ -1208,7 +1261,7 @@ function pintarGrid(){
     const agotado = p.stock !== undefined && p.stock <= 0;
     const label = agotado ? 'Agotado' : (p.stock !== undefined ? `Quedan ${p.stock}` : '');
     return `
-    <button class="pieza ${p.id===state.pieza?.id?'active':''} ${agotado?'agotada':''}" data-id="${esc(p.id)}">
+    <button class="pieza ${p.id===state.pieza?.id?'active':''} ${agotado?'agotada':''}" data-id="${esc(p.id)}" aria-pressed="${p.id===state.pieza?.id}">
       <span class="pieza-img"><img src="${esc(p.img.src)}" alt="${esc(p.nombre)}"></span>
       <span class="pieza-text">
         <b>${esc(p.nombre)}</b>
@@ -1235,10 +1288,13 @@ function seleccionarPieza(id){
 function setModo(modo){
   state.modo = modo;
   manoSuavizada = null; framesConMano = 0; framesSinMano = 0; hombrosSuavizados = null;
-  document.querySelectorAll('#modoTabs .tab').forEach(b => b.classList.toggle('active', b.dataset.modo===modo));
+  document.querySelectorAll('#modoTabs .tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.modo===modo);
+    b.setAttribute('aria-pressed', String(b.dataset.modo===modo));
+  });
   document.getElementById('photoRow').style.display = modo==='foto' ? 'block' : 'none';
   canvas.style.transform = modo==='camara' ? 'scaleX(-1)' : 'none';
-  document.getElementById('result').classList.remove('show');
+  ocultarResultado();
   if (modo === 'foto'){
     setCamState(state.photo ? 'Foto cargada' : 'Sin foto');
     document.getElementById('phTitle').textContent = 'Sube tu foto';
@@ -1250,7 +1306,14 @@ function setModo(modo){
     document.getElementById('phTitle').textContent = 'Pruébate en Solenna';
     document.getElementById('phText').textContent = 'Activa tu cámara para ver cómo te quedan aretes, collares, anillos y pulseras en tiempo real.';
     document.getElementById('startBtn').style.display = state.cameraOn ? 'none' : 'block';
-    if (state.cameraOn){ placeholder.classList.add('hidden'); if (!looping) loop(); }
+    if (state.cameraOn){
+      // La foto pudo cambiar el tamaño del canvas: volver al del video para
+      // que la vista y la captura no salgan deformadas.
+      canvas.width = video.videoWidth || 900;
+      canvas.height = video.videoHeight || 1200;
+      placeholder.classList.add('hidden');
+      if (!looping) loop();
+    }
   }
 }
 
@@ -1261,11 +1324,14 @@ document.querySelectorAll('#tipoTabs .tab').forEach(b => b.onclick = () => {
   state.tipo = b.dataset.tipo;
   const p = CATALOGO.find(x => x.tipo===state.tipo);
   if (p){ state.pieza = p; cargarAjustes(p); }
+  document.querySelectorAll('#tipoTabs .tab').forEach(t => t.setAttribute('aria-pressed', String(t===b)));
   syncControls(); pintarGrid(); refrescar();
 });
 document.querySelectorAll('#filtros .chip').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#filtros .chip').forEach(c => c.classList.remove('active'));
-  b.classList.add('active');
+  document.querySelectorAll('#filtros .chip').forEach(c => {
+    c.classList.toggle('active', c===b);
+    c.setAttribute('aria-pressed', String(c===b));
+  });
   state.filtro = b.dataset.filtro;
   pintarGrid();
 });
@@ -1296,14 +1362,25 @@ document.getElementById('resetBtn').onclick = () => {
 document.getElementById('photoInput').onchange = e => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
+  const token = ++fotoToken;
+  const url = URL.createObjectURL(f);
   const img = new Image();
   img.onload = async () => {
+    if (token !== fotoToken){ URL.revokeObjectURL(url); return; }
     setStatus('Preparando tu foto…');
     try { await ensureImageModels(); }
-    catch(err){ setStatus('No se pudo cargar el detector de fotos.', true); return; }
+    catch(err){
+      URL.revokeObjectURL(url);
+      if (token === fotoToken) setStatus('No se pudo cargar el detector de fotos.', true);
+      return;
+    }
+    if (token !== fotoToken){ URL.revokeObjectURL(url); return; }
     const s = Math.min(1, 1400/Math.max(img.naturalWidth, img.naturalHeight));
     canvas.width = Math.round(img.naturalWidth*s);
     canvas.height = Math.round(img.naturalHeight*s);
+    // La imagen ya está decodificada: el blob anterior ya no se necesita.
+    if (fotoUrl && fotoUrl !== url) URL.revokeObjectURL(fotoUrl);
+    fotoUrl = url;
     state.photo = img;
     hombrosSuavizados = null;
     placeholder.classList.add('hidden');
@@ -1312,18 +1389,23 @@ document.getElementById('photoInput').onchange = e => {
     registrarPrueba();
     setStatus('¡Listo! Ajusta la pieza y toma tu foto.');
   };
-  img.src = URL.createObjectURL(f);
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    if (token === fotoToken) setStatus('No se pudo leer esa imagen. Prueba con otro archivo.', true);
+  };
+  img.src = url;
 };
 /* Reemplazar / eliminar la foto. Al quitarla también se oculta el resultado
    anterior y se limpia la memoria de seguimiento. */
 document.getElementById('cambiarFotoBtn').onclick = () => document.getElementById('photoInput').click();
 document.getElementById('quitarFotoBtn').onclick = () => {
+  fotoToken++; // invalida cualquier carga que viniera en camino
+  if (fotoUrl){ URL.revokeObjectURL(fotoUrl); fotoUrl = null; }
   state.photo = null;
   frameSource = null;
   document.getElementById('photoInput').value = '';
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  document.getElementById('result').classList.remove('show');
-  document.getElementById('shareBtn').style.display = 'none';
+  ocultarResultado();
   setCardStatus('');
   manoSuavizada = null; framesConMano = 0; framesSinMano = 0; hombrosSuavizados = null;
   placeholder.classList.remove('hidden');
@@ -1349,6 +1431,7 @@ document.getElementById('shotBtn').onclick = () => {
   if (!activo){ setStatus('Primero activa la cámara o sube una foto.', true); return; }
   const url = snapshot();
   document.getElementById('resultImg').src = url;
+  document.getElementById('resultImg').alt = `Tu prueba con ${state.pieza ? state.pieza.nombre : 'la joya elegida'}`;
   document.getElementById('download').href = url;
   document.getElementById('result').classList.add('show');
   setCardStatus('Foto lista para descargar o compartir.');
@@ -1359,23 +1442,35 @@ document.getElementById('shareBtn').onclick = async () => {
   try {
     const blob = await (await fetch(snapshot())).blob();
     const file = new File([blob],'solenna-prueba.png',{type:'image/png'});
-    if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], title:'Mi prueba en Solenna'});
-  } catch(e){}
+    if (navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:'Mi prueba en Solenna'});
+      setCardStatus('Prueba compartida.');
+    } else setCardStatus('Este navegador no puede compartir archivos. Usa «Descargar imagen».', true);
+  } catch(e){
+    // Abortar el diálogo de compartir no es un error: el usuario canceló.
+    setCardStatus(e && e.name === 'AbortError' ? 'No se compartió la imagen.' : 'No se pudo compartir. Usa «Descargar imagen».');
+  }
 };
 /**
  * Abre WhatsApp con un mensaje que incluye nombre, ID y enlace a la foto real
  * de la pieza (`src`). El número de teléfono NO se muestra en la página.
- * Modo demo: si WHATSAPP empieza con 521000, solo copia el texto.
+ * Modo demo: si WHATSAPP empieza con 521000, se abre igualmente WhatsApp
+ * usando el enlace sin teléfono (selector de contacto) y se copia el texto.
  */
 document.getElementById('waBtn').onclick = () => {
   const p = state.pieza;
   if (!p) return;
+  // El mensaje siempre incluye la foto real: si no hay `src`, no se envía.
+  if (!p.src){ setCardStatus('Esta pieza aún no tiene foto en el catálogo.', true); return; }
   const precio = p.precio > 0 ? ` ($${p.precio})` : '';
-  const enlace = p.src ? `\nFoto de la pieza: ${new URL(p.src, location.href).href}` : '';
+  const enlace = `\nFoto de la pieza: ${new URL(p.src, location.href).href}`;
   const texto = `Hola Solenna 💛 Me interesa ${p.nombre}${precio} (ID ${p.id}), que probé en tu probador virtual. ¿Sigue disponible?${enlace}`;
   if (WHATSAPP.startsWith('521000')){
+    // Sin número configurado no podemos abrir un chat concreto, pero sí WhatsApp:
+    // wa.me sin teléfono abre el selector de contacto con el texto ya escrito.
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
     if (navigator.clipboard) navigator.clipboard.writeText(texto).catch(()=>{});
-    setCardStatus('Falta tu número: edita WHATSAPP en el código (ver README). Copié el mensaje mientras tanto.', true);
+    setCardStatus('Modo demo: WhatsApp abrió el selector de contactos. Configura SOLENNA_WHATSAPP para abrir el chat directo.', true);
     return;
   }
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
@@ -1436,10 +1531,20 @@ pintarContador(leerContador());
 pintarGrid();
 syncControls();
 cargarCatalogo();
-initModels().catch(e => {
-  setStatus('No se pudieron cargar los modelos. Revisa tu conexión e inténtalo de nuevo.', true);
-  console.error(e);
-});
+/** Carga inicial y reintento: si falla la red, el botón permite volver a probar
+    en vez de dejar al visitante con un botón que solo dice «Aún cargando…». */
+function cargarModelos(){
+  const b = document.getElementById('startBtn');
+  b.disabled = true;
+  initModels().catch(e => {
+    setStatus('No se pudieron cargar los modelos. Revisa tu conexión e inténtalo de nuevo.', true);
+    b.disabled = false;
+    b.textContent = 'Reintentar carga';
+    b.onclick = () => { b.onclick = startCamera; cargarModelos(); };
+    console.error(e);
+  });
+}
+cargarModelos();
 </script>
 </body>
 </html>

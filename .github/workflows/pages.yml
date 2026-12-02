@@ -1,0 +1,71 @@
+name: Publicar en Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo despliegue a la vez: el último push gana.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inyectar número de WhatsApp desde el secreto
+        env:
+          WHATSAPP: ${{ secrets.SOLENNA_WHATSAPP }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          numero = os.environ.get('WHATSAPP', '').strip()
+          if numero and (not numero.isdigit() or not 8 <= len(numero) <= 15):
+              raise SystemExit('SOLENNA_WHATSAPP debe tener solo dígitos (8 a 15)')
+          if not numero:
+              print('::warning::SOLENNA_WHATSAPP no configurado: modo demo en la web')
+          Path('config.runtime.js').write_text(
+              'window.__SOLENNA_WHATSAPP__ = ' + json.dumps(numero) + ';\n',
+              encoding='utf-8',
+          )
+          PY
+
+      - name: Preparar el sitio estático
+        run: |
+          mkdir -p dist
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='config.local.js' \
+            --exclude='.env' \
+            --exclude='.env.local' \
+            --exclude='fotos-crudas' \
+            --exclude='__pycache__' \
+            ./ dist/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

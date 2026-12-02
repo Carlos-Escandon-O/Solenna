@@ -1,0 +1,10 @@
+# El número de WhatsApp nunca se versiona: se inyecta al publicar desde el
+# Actions Secret SOLENNA_WHATSAPP (ver .github/workflows/pages.yml).
+config.runtime.js
+config.local.js
+.env
+.env.local
+
+# Generados por el panel / herramientas locales.
+catalogo-sugerido.json
+__pycache__/

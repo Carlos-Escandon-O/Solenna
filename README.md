@@ -18,7 +18,7 @@ Solenna/
 ├── index.html              # web principal (probador virtual)
 ├── admin.html              # panel de administración del inventario
 ├── preparar-fotos.html     # herramienta auxiliar para preparar fotos
-├── catalogo.json           # inventario real (25 piezas, editable desde /admin.html)
+├── catalogo.json           # inventario real (26 piezas, editable desde /admin.html)
 ├── assets/                 # PNGs de joyería con fondo transparente
 ├── fotos-crudas/           # tus fotos sin recortar (para preparar_fotos.py)
 ├── preparar_fotos.py       # recorte automático (rembg + BiRefNet) → assets/
@@ -31,26 +31,59 @@ Solenna/
 
 ## ✨ Funciones
 
-- **Dos modos:** cámara en vivo o subir una selfie guardada (ideal si no quieres abrir la cámara en el bazar).
-- **Catálogo interno de 17 piezas de ejemplo**: 16 de ejemplo + 1 pieza real (Collar Vaquero, $850), con filtros **Oro / Plata / Perlas / Piedras** y orden por precio o nombre.
-- **`catalogo.json` como fuente de verdad del inventario**: 25 piezas editables desde el panel Admin (nombre, tipo, categoría, precio, stock, imagen). Los precios del `catalogo.json` están en 0 hasta que los configures en el panel; la web muestra "Consultar precio" para las piezas con precio 0.
-- **Ajuste manual** de posición y tamaño, dedo para anillos, muñeca para pulseras, y opción de subir tu propia joya en PNG.
-- **Pedir por WhatsApp:** abre un chat con el nombre y precio de la pieza ya escritos.
-- **Foto descargable** y botón compartir.
-- **Contador social diario.**
+- **Dos modos:** cámara en vivo o subir una selfie guardada (ideal si no
+  quieres abrir la cámara en el bazar).
+- **Catálogo real de 26 piezas** en `catalogo.json`, con filtros **Oro / Plata
+  / Perlas / Piedras** y orden por precio o nombre. `index.html` conserva un
+  catálogo pequeño solo como respaldo si el JSON no carga.
+- **Precios configurados:** van de $100 a $320. La web muestra
+  "Consultar precio" únicamente si una pieza tuviera precio 0.
+- **Ajuste manual** de posición y tamaño, con selector de dedo para anillos.
+- **Pedir por WhatsApp:** el mensaje lleva nombre, ID y enlace a la foto real
+  de la pieza. El número no está en el repo: se inyecta al publicar.
+- **Foto descargable** y botón compartir; compartir solo está activo mientras
+  se muestra la captura.
+- **Contador social diario**, sin emoji: cuenta una prueba por sesión.
 
-## ⚙️ Configuración ( importante )
+## ⚙️ Configuración (importante)
 
-Al inicio del `<script>` en `index.html` hay dos valores que debes editar:
+### Número de WhatsApp
+
+El número no se guarda en el repo. `.gitignore` excluye `config.runtime.js` y
+el workflow `.github/workflows/pages.yml` lo genera al publicar desde un
+Actions Secret.
+
+1. En GitHub: **Settings → Secrets and variables → Actions → New repository
+   secret**.
+2. Nombre: `SOLENNA_WHATSAPP`. Valor: el número, solo dígitos (sin `+` ni
+   espacios).
+3. En **Settings → Pages → Build and deployment**, cambia **Source** a
+   **GitHub Actions**. Es un cambio único; después publica el workflow.
+4. Para probar en local con tu chat real, crea `config.runtime.js` (ignorado
+   por Git) con `window.__SOLENNA_WHATSAPP__ = "TU_NUMERO";`. Sin ese archivo
+   el botón sigue abriendo WhatsApp, pero con el selector de contactos porque
+   no hay número al que apuntar.
+
+El número inyectado queda visible en el JavaScript publicado: es el coste de
+que un sitio estático abra WhatsApp sin servidor. Si el número ya apareció en
+commits anteriores, `.gitignore` no lo borra del historial: hay que rotar el
+número o reescribir el historial de Git.
+
+### Contador y baseline
+
+En `index.html` solo queda un valor configurable:
 
 ```js
-const WHATSAPP = "[REDACTED]";                  // configurado con tu número
-const BASE_PRUEBAS_REALES_POR_PIEZA = {};         // solo con pruebas reales documentadas
+const BASE_PRUEBAS_REALES_POR_PIEZA = {}; // solo pruebas documentadas
 ```
 
-1. **WHATSAPP:** ya está tu número (`52` + `55 3975 3964`). El botón abre el chat con el nombre y precio de la pieza ya escritos.
-2. **Contador:** es **real y por pieza**: cuenta una prueba por sesión, se reinicia cada día y muestra qué pieza está siendo más probada (ej. *"💫 4 personas se lo probaron hoy · Collar Perla ×2"*). Las variaciones salen solas porque cada persona elige una joya distinta.
-   Si llevas un registro **verdadero** de pruebas anteriores, puedes cargarlo como base, por ejemplo: `{ a1: 2, c3: 1, r2: 1 }`. Déjalo vacío si no: un cartel con números inventados se nota y rompe la confianza del cliente (además de ser publicidad engañosa).
+El contador es **real y por pieza**: cuenta una prueba por sesión, se reinicia
+cada día y muestra qué pieza se probó más (por ejemplo, *"4 personas se lo
+probaron hoy · Collar Perla ×2"*). No usa emoji.
+
+Si llevas un registro **verdadero** de pruebas anteriores, puedes cargarlo como
+base: `{ a1: 2, c3: 1, r2: 1 }`. Déjalo vacío si no: un cartel con números
+inventados rompe la confianza del cliente.
 
 ## 📱 Cartel QR para el bazar
 
@@ -87,7 +120,10 @@ El inventario vive en `catalogo.json`. El panel permite cambiar **nombre, tipo, 
 5. Copia el token (solo se muestra una vez).
 6. Abre `/admin.html`, pega el token y tu repo (`Carlos-Escandon-O/Solenna`), y entra.
 
-El token queda guardado **solo en ese navegador**. No se envía a ningún servidor propio: el panel habla directamente con la API de GitHub. Cualquier otra persona puede ver la página del panel, pero **sin tu token no puede guardar nada**.
+El token se mantiene **solo en memoria mientras la pestaña está abierta**: no
+se guarda en `localStorage` y se pide de nuevo al abrir el panel. No se envía a
+ningún servidor propio: el panel habla directamente con la API de GitHub.
+Cualquier persona puede ver la página, pero sin tu token no puede guardar nada.
 
 > Si prefieres no usar tokens: edita `catalogo.json` directamente en GitHub y haz commit. La web lee ese archivo al cargar.
 
@@ -96,7 +132,8 @@ El token queda guardado **solo en ese navegador**. No se envía a ningún servid
 El panel incluye un apartado **«Quitar fondo con IA»**: subes una foto de la joya y se recorta con el mismo tipo de segmentación que usa Canva, pero **en tu navegador**, sin API key ni servidor propio.
 
 - La librería se carga desde CDN y el modelo (~40 MB) se descarga la primera vez; luego queda en caché.
-- La imagen nunca se envía a un servidor externo: todo el procesamiento es local.
+- El recorte ocurre en tu navegador; solo el PNG terminado se sube a GitHub al
+  hacer clic en «Subir y reemplazar» o «Subir imagen y agregar producto».
 - Puedes **descargar el PNG**, **reemplazar la imagen de una pieza existente** o **crear un producto nuevo**: el panel rellena nombre, categoría (tipo de joya), material y precio de forma provisional a partir del nombre del archivo, y tú los editas antes de publicar.
 - Al crear un producto nuevo se sube el PNG a `assets/` y se agrega la entrada a `catalogo.json` (ID, stock `1`, `src` y `recortar: false` se generan solos). No hace falta editar ningún archivo a mano.
 - Para publicar necesitas el token con permiso `Contents: read and write`.
@@ -143,11 +180,13 @@ Si ya tienes la joya con fondo transparente desde otra herramienta, puedes salta
 ```
 
 3. Las imágenes van en `assets/` y se recortan con fondo transparente (ver `ESPECIFICACIONES_FOTOS.md` o usa `preparar_fotos.py`).
-4. Con 5–10 piezas reales ya es usable como catálogo; hoy hay 25 piezas reales con `precio: 0` esperando que las personalices en el panel Admin.
+4. Con 5–10 piezas reales ya es usable como catálogo; hoy hay **26 piezas
+   reales con precio configurado**.
 
 ## Notas
 
-- **Oclusión:** el cuello tapa la parte trasera del collar, y la muñeca o el dedo tapan la parte de atrás de pulseras y anillos, para que se vean puestos y no dibujados encima.
+- **Oclusión:** el cuello tapa la parte trasera del collar y la piel tapa media
+  vuelta de la pulsera. Los anillos se dibujan completos (decisión de diseño).
 - El collar es aproximado (la malla facial no cubre el cuello), por eso tiene controles de ajuste. Aretes, anillos y pulseras son más precisos.
 - Funciona mejor con buena luz y la cara o mano bien visibles.
 - Las fotos que sube cada persona no se envían a ningún servidor: se procesan en su propio navegador.

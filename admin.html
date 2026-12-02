@@ -6,38 +6,43 @@
 <title>Solenna · Administrar inventario</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-  :root{--bg:#f7f3ea;--ink:#241f19;--muted:#7a7062;--gold:#b8892b;--line:#e2d8c5;--card:#fffdf8;--red:#a33;--green:#3c7d4a}
+  :root{--bg:#f7f3ea;--ink:#241f19;--muted:#6f6657;--gold:#7c6236;--line:#e2d8c5;--card:#fffdf8;--red:#8f3a33;--green:#3c7d4a;--hint:#6d6456;--gold-btn:#8a6318}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;background:var(--card);border:1px solid var(--ink);color:var(--ink);font-size:12px;text-decoration:none}
+  .skip-link:focus{top:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  .campo-error{display:block;min-height:16px;font-size:11px;color:var(--red);margin-top:4px}
   header{padding:26px 20px 8px;text-align:center}
   header h1{font-family:Georgia,serif;margin:0;font-size:26px;letter-spacing:.08em}
   header p{margin:6px 0 0;font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
   main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px rgba(60,45,20,.07)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:0;padding:20px;box-shadow:0 8px 26px rgba(60,45,20,.07)}
   .card + .card{margin-top:16px}
   .hidden{display:none!important}
   label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-  input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
+  input,select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font-size:14px}
   .grid-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:640px){.grid-form{grid-template-columns:1fr}}
   .bloque{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
   .bloque h3{font-size:13px;margin:0 0 8px;letter-spacing:.04em}
   .campo-auto{font-size:11px;color:var(--muted);margin:10px 0 0}
-  .btn{display:inline-block;padding:12px 18px;border:0;border-radius:11px;background:linear-gradient(135deg,#c99a37,#a8761f);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border:0;border-radius:0;background:var(--gold-btn);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
-  .btn.danger{background:#a33}
+  .btn.danger{background:var(--red)}
   .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .msg{font-size:13px;margin-top:12px;line-height:1.5}
   .msg.error{color:var(--red)}
   .msg.ok{color:var(--green)}
-  .hint{font-size:11px;color:#9a8f7e;line-height:1.6;margin-top:14px}
+  .hint{font-size:11px;color:var(--hint);line-height:1.6;margin-top:14px}
   .progreso{font-size:12px;color:var(--muted);margin-top:14px}
-  .barra{height:6px;background:#eee4d2;border-radius:999px;overflow:hidden;margin-top:6px}
-  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a37,#a8761f);transition:width .2s}
-  .preview-wrap{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+  .barra{height:6px;background:#eee4d2;border-radius:0;overflow:hidden;margin-top:6px}
+  .barra i{display:block;height:100%;width:0;background:var(--gold-btn);transition:width .2s}
+  .preview-wrap{margin-top:14px;border:1px solid var(--line);border-radius:0;padding:10px;background:#fff}
   .preview{
-    height:230px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    height:230px;border-radius:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
     background-color:#fff;
     background-image:linear-gradient(45deg,#e6e0d4 25%,transparent 25%),linear-gradient(-45deg,#e6e0d4 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6e0d4 75%),linear-gradient(-45deg,transparent 75%,#e6e0d4 75%);
     background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
@@ -46,44 +51,46 @@
   table{width:100%;border-collapse:collapse;font-size:13px}
   th{text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
   td{padding:6px;border-bottom:1px solid #f0eade;vertical-align:top}
-  td input,td select{padding:7px;font-size:12px}
+  td input,td select{min-height:44px;padding:7px;font-size:12px}
   td.num input{max-width:90px}
   td.chk{text-align:center}
-  td.chk input{width:auto}
+  td.chk input{width:24px;height:24px;min-height:24px}
   .tabla-wrap{overflow-x:auto}
-  tbody tr.agotada{opacity:.6}
-  .eliminar{padding:6px 9px;font-size:12px}
+  .eliminar{min-width:44px;padding:6px 9px;font-size:12px}
   .resumen{font-size:12px;color:var(--muted);margin:10px 0 0}
-  a{color:var(--gold)}
-  code{background:#f3ecdd;padding:1px 5px;border-radius:4px;font-size:12px}
+  a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold)}
+  code{background:#f3ecdd;padding:1px 5px;border-radius:0;font-size:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
 <header>
   <h1>Solenna</h1>
   <p>Panel de inventario</p>
 </header>
 
-<main>
+<main id="main">
   <section class="card" id="loginCard">
     <h2 style="font-size:16px;margin:0 0 14px">Acceso</h2>
     <div class="grid-form">
       <div>
         <label for="token">Token de GitHub (contraseña)</label>
-        <input type="password" id="token" placeholder="github_pat_... o ghp_..." autocomplete="off">
+        <input type="password" id="token" placeholder="github_pat_... o ghp_..." autocomplete="current-password" aria-describedby="tokenErr">
+        <span class="campo-error" id="tokenErr"></span>
       </div>
       <div>
         <label for="repo">Repositorio</label>
-        <input type="text" id="repo" value="Carlos-Escandon-O/Solenna">
+        <input type="text" id="repo" value="Carlos-Escandon-O/Solenna" aria-describedby="repoErr">
+        <span class="campo-error" id="repoErr"></span>
       </div>
     </div>
     <div class="btn-row">
       <button class="btn" id="entrarBtn">Entrar</button>
     </div>
-    <p class="msg" id="loginMsg"></p>
+    <p class="msg" id="loginMsg" role="alert" aria-live="assertive"></p>
     <p class="hint">
       Este panel es público, pero <strong>solo quien tiene tu token puede guardar cambios</strong>.
-      El token se guarda únicamente en este navegador y se envía solo a la API de GitHub.
+      El token se mantiene solo en memoria mientras la pestaña esté abierta y se envía únicamente a la API de GitHub.
       Crea un <strong>Fine-grained token</strong> con permiso <code>Contents: read and write</code>
       sobre este repositorio. No lo compartas.
     </p>
@@ -92,8 +99,8 @@
   <section class="card hidden" id="panelCard">
     <div class="btn-row" style="margin-top:0;justify-content:space-between">
       <div>
-        <h2 style="font-size:16px;margin:0">Inventario</h2>
-        <p class="resumen" id="resumen"></p>
+        <h2 id="panelTitle" tabindex="-1" style="font-size:16px;margin:0">Inventario</h2>
+        <p class="resumen" id="resumen" role="status" aria-live="polite"></p>
       </div>
       <div>
         <button class="btn secondary" id="recargarBtn">Recargar</button>
@@ -105,15 +112,15 @@
       <table>
         <thead>
           <tr>
-            <th style="width:80px">ID</th>
-            <th>Nombre</th>
-            <th style="width:110px">Tipo</th>
-            <th style="width:110px">Categoría</th>
-            <th class="num" style="width:100px">Precio</th>
-            <th class="num" style="width:90px">Stock</th>
-            <th style="width:170px">Imagen (src)</th>
-            <th class="chk" style="width:60px">Recortar</th>
-            <th style="width:50px"></th>
+            <th scope="col" style="width:80px">ID</th>
+            <th scope="col">Nombre</th>
+            <th scope="col" style="width:110px">Tipo</th>
+            <th scope="col" style="width:110px">Categoría</th>
+            <th scope="col" class="num" style="width:100px">Precio</th>
+            <th scope="col" class="num" style="width:90px">Stock</th>
+            <th scope="col" style="width:170px">Imagen (src)</th>
+            <th scope="col" class="chk" style="width:60px">Recortar</th>
+            <th scope="col" style="width:50px"><span class="hidden">Acciones</span></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -124,7 +131,7 @@
       <button class="btn secondary" id="agregarBtn">+ Agregar pieza</button>
       <button class="btn" id="guardarBtn">Guardar cambios</button>
     </div>
-    <p class="msg" id="panelMsg"></p>
+    <p class="msg" id="panelMsg" role="alert" aria-live="assertive"></p>
     <p class="hint">
       Al guardar se actualiza <code>catalogo.json</code> y la web pública lo refleja en ~1 minuto.
       Stock en 0 = aparece como "Agotado" y el botón de WhatsApp se desactiva.
@@ -144,10 +151,10 @@
     </div>
 
     <div class="progreso hidden" id="progresoDiv">
-      <span id="progresoTxt">Preparando…</span>
+      <span id="progresoTxt" role="status" aria-live="polite">Preparando…</span>
       <div class="barra"><i id="progresoBar"></i></div>
     </div>
-    <p class="msg" id="fondoMsg"></p>
+    <p class="msg" id="fondoMsg" role="status" aria-live="polite"></p>
 
     <div class="preview-wrap hidden" id="previewWrap">
       <div class="preview" id="preview"></div>
@@ -167,7 +174,8 @@
       <div class="grid-form">
         <div>
           <label for="nuevoNombre">Nombre</label>
-          <input type="text" id="nuevoNombre" placeholder="Ej. Anillo Aurora">
+          <input type="text" id="nuevoNombre" placeholder="Ej. Anillo Aurora" aria-describedby="nombreErr">
+          <span class="campo-error" id="nombreErr"></span>
         </div>
         <div>
           <label for="nuevoTipo">Categoría (tipo de joya)</label>
@@ -189,14 +197,15 @@
         </div>
         <div>
           <label for="nuevoPrecio">Precio ($ MXN)</label>
-          <input type="number" id="nuevoPrecio" min="1" step="10" value="100">
+          <input type="number" id="nuevoPrecio" min="1" step="10" value="100" aria-describedby="precioErr">
+          <span class="campo-error" id="precioErr"></span>
         </div>
       </div>
       <p class="campo-auto">El ID, el stock (1), la ruta <code>assets/…</code> y <code>recortar: false</code> se generan solos.</p>
       <div class="btn-row">
         <button class="btn" id="crearProductoBtn">Subir imagen y agregar producto</button>
       </div>
-      <p class="msg" id="nuevoMsg"></p>
+      <p class="msg" id="nuevoMsg" role="status" aria-live="polite"></p>
     </div>
 
     <p class="hint">La primera vez descarga el modelo (~40 MB) y puede tardar un poco; después queda en caché. Puedes reemplazar la imagen de una pieza existente o crear una pieza nueva con los datos provisionales.</p>
@@ -204,6 +213,9 @@
 </main>
 
 <script>
+/* Todo el panel vive en un closure: el token no queda como variable global y
+   el módulo de IA importado desde la nube no puede leerlo. */
+(function(){
 /* ============================================================================
  * GUÍA DE MANTENIMIENTO — PANEL ADMIN DE SOLENNA
  * ----------------------------------------------------------------------------
@@ -212,7 +224,8 @@
  *
  * FLUJO GENERAL
  *   1. El usuario pega un Personal Access Token con permiso `Contents: read and
- *      write` sobre el repo. Se guarda en localStorage (solo en su navegador).
+ *      write` sobre el repo. Se mantiene solo en memoria: al cerrar la pestaña
+ *      se pierde y nunca se escribe en localStorage.
  *   2. `cargar()` lee `catalogo.json` desde la API de GitHub y guarda su `sha`.
  *      Ese `sha` es obligatorio para poder sobreescribir el archivo.
  *   3. La tabla edita un arreglo en memoria (`datos`). `leerTabla()` traspasa
@@ -221,7 +234,7 @@
  *      suben primero el PNG y después actualizan el catálogo.
  *
  * ZONAS
- *   - Token/repo: TOKEN_KEY, REPO_KEY y `$('entrarBtn')`.
+ *   - Token/repo: variable `token`, REPO_KEY y `$('entrarBtn')`.
  *   - Lectura/escritura de GitHub: `cargar()`, `guardarBtn`.
  *   - Tabla del inventario: `pintar()`, `leerTabla()`, `validar()`.
  *   - Quitar fondo con IA: `getRemover()` y `$('quitarBtn')`.
@@ -233,13 +246,13 @@
  *     mientras tanto, hay que "Recargar inventario" antes de guardar.
  *   - La API devuelve el contenido en Base64: `b64decode()` para leer,
  *     `b64encode()` / `base64DeBlob()` para escribir.
- *   - El token NUNCA se envía a otro servidor: solo a api.github.com.
+ *   - El token NUNCA se envía a otro servidor: solo a api.github.com. Las rutas
+ *     se validan con `repoValido()` y `PATH_RE` antes de construir la URL.
  *   - `siguienteId()` evita repetir IDs (el probador usa el ID para el mensaje
  *     de WhatsApp y para recordar los ajustes de cada pieza).
  * ============================================================================ */
 
-// Claves de localStorage. El token se guarda solo en este navegador.
-const TOKEN_KEY = 'solenna_admin_token';
+// El repo se recuerda en localStorage; el token NO (solo vive en memoria).
 const REPO_KEY = 'solenna_admin_repo';
 const FILE = 'catalogo.json';      // archivo editable
 const BRANCH = 'main';             // rama donde Pages publica el sitio
@@ -250,7 +263,13 @@ const CATS = ['oro','plata','perlas','piedras'];
 const $ = id => document.getElementById(id);
 let sha = '';            // SHA del catalogo.json actual (requerido por el PUT)
 let datos = [];          // copia en memoria del inventario
+let token = '';          // PAT en memoria: nunca se persiste
+let sucio = false;       // hay cambios sin guardar en la tabla
 let resultadoBlob = null; // PNG resultante de quitar el fondo
+
+/** Solo rutas relativas dentro de `assets/`: evita que un JSON manipulado
+    redirija peticiones con el token a otro repositorio o a otro archivo. */
+const PATH_RE = /^assets\/[A-Za-z0-9._-]+$/;
 
 /** Decodifica el contenido Base64 que devuelve la API de GitHub. */
 function b64decode(s){
@@ -267,61 +286,87 @@ function b64encode(str){
 /** Cabeceras comunes: el token viaja solo en `Authorization` hacia GitHub. */
 function headers(){
   return {
-    'Authorization': 'Bearer ' + $('token').value.trim(),
+    'Authorization': 'Bearer ' + token,
     'Accept': 'application/vnd.github+json',
     'Content-Type': 'application/json'
   };
 }
-/** Repo con formato `usuario/nombre`, tal como lo escribió el usuario. */
-function repo(){ return $('repo').value.trim(); }
+/** Repo con formato `usuario/nombre`. Se valida antes de meterlo en la URL. */
+function repo(){
+  const r = $('repo').value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(r)) throw new Error('Repositorio inválido: usa usuario/nombre');
+  return r;
+}
 /** Muestra un mensaje de estado con estilo (ok / error). */
 function msg(el, texto, tipo=''){ el.textContent = texto; el.className = 'msg ' + tipo; }
+/** Escapa cualquier valor del catálogo antes de interpolarlo en HTML. */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
+/** Error junto al campo y estado ARIA, sin perder el mensaje global. */
+function campoError(input, id, texto){
+  if($(id)) $(id).textContent = texto || '';
+  input.setAttribute('aria-invalid', texto ? 'true' : 'false');
+}
 /** Extrae el mensaje de error de una respuesta fallida de GitHub. */
 async function fallo(r){
   const j = await r.json().catch(()=>({}));
   return new Error(j.message || ('HTTP ' + r.status));
 }
 
+/** Valida la forma del catálogo antes de pintarlo: nada de HTML sin escapar
+    ni rutas que puedan desviar peticiones con el token. */
+function validarFormato(lista){
+  if(!Array.isArray(lista)) throw new Error('catalogo.json no es una lista');
+  lista.forEach((p,i) => {
+    if(!p || typeof p !== 'object' || Array.isArray(p)) throw new Error(`Pieza ${i} inválida`);
+    if(typeof p.id !== 'string' || !p.id) throw new Error(`Pieza ${i} sin ID`);
+    if(typeof p.nombre !== 'string' || !p.nombre) throw new Error(`Pieza ${i} sin nombre`);
+    if(typeof p.src !== 'string' || (p.src && !PATH_RE.test(p.src))) throw new Error(`Ruta inválida en ${p.id}`);
+    if(!Number.isFinite(Number(p.precio)) || Number(p.precio) < 0) throw new Error(`Precio inválido en ${p.id}`);
+    if(!Number.isFinite(Number(p.stock))) throw new Error(`Stock inválido en ${p.id}`);
+    if(!TIPOS.includes(p.tipo) || !CATS.includes(p.cat)) throw new Error(`Tipo o categoría inválida en ${p.id}`);
+  });
+  return lista;
+}
 /** Descarga `catalogo.json`, guarda su SHA y vuelve a pintar la tabla. */
 async function cargar(){
   const r = await fetch(`https://api.github.com/repos/${repo()}/contents/${FILE}?ref=${BRANCH}`, { headers: headers() });
-  if(!r.ok){
-    const j = await r.json().catch(()=>({}));
-    throw new Error(j.message || ('HTTP ' + r.status));
-  }
+  if(!r.ok) throw await fallo(r);
   const j = await r.json();
+  const parsed = validarFormato(JSON.parse(b64decode(j.content)));
   sha = j.sha;
-  const parsed = JSON.parse(b64decode(j.content));
-  if(!Array.isArray(parsed)) throw new Error('catalogo.json no es una lista');
   datos = parsed;
   pintar();
 }
 
 /** Genera los `<option>` de un `<select>` dejando marcado el valor actual. */
 function opciones(valor, valores){
-  return valores.map(v => `<option value="${v}" ${v===valor?'selected':''}>${v}</option>`).join('');
+  return valores.map(v => `<option value="${esc(v)}" ${v===valor?'selected':''}>${esc(v)}</option>`).join('');
 }
 
 /** Dibuja la tabla desde `datos` y conecta cada input con `leerTabla()`. */
 function pintar(){
   $('tbody').innerHTML = datos.map((p,i) => `
-    <tr class="${Number(p.stock)<=0?'agotada':''}" data-i="${i}">
-      <td><input data-campo="id" value="${p.id||''}"></td>
-      <td><input data-campo="nombre" value="${(p.nombre||'').replace(/"/g,'&quot;')}"></td>
-      <td><select data-campo="tipo">${opciones(p.tipo,TIPOS)}</select></td>
-      <td><select data-campo="cat">${opciones(p.cat,CATS)}</select></td>
-      <td class="num"><input data-campo="precio" type="number" min="0" step="10" value="${p.precio??0}"></td>
-      <td class="num"><input data-campo="stock" type="number" min="0" step="1" value="${p.stock??0}"></td>
-      <td><input data-campo="src" value="${p.src||''}" placeholder="assets/..."></td>
-      <td class="chk"><input data-campo="recortar" type="checkbox" ${p.recortar?'checked':''}></td>
-      <td><button class="btn danger eliminar" data-eliminar="${i}">×</button></td>
+    <tr data-i="${i}">
+      <td><input data-campo="id" aria-label="ID de la pieza ${i+1}" aria-describedby="panelMsg" value="${esc(p.id)}"></td>
+      <td><input data-campo="nombre" aria-label="Nombre de la pieza ${i+1}" aria-describedby="panelMsg" value="${esc(p.nombre)}"></td>
+      <td><select data-campo="tipo" aria-label="Tipo de la pieza ${i+1}" aria-describedby="panelMsg">${opciones(p.tipo,TIPOS)}</select></td>
+      <td><select data-campo="cat" aria-label="Categoría de la pieza ${i+1}" aria-describedby="panelMsg">${opciones(p.cat,CATS)}</select></td>
+      <td class="num"><input data-campo="precio" type="number" min="0" step="10" aria-label="Precio de la pieza ${i+1}" aria-describedby="panelMsg" value="${Number(p.precio)||0}"></td>
+      <td class="num"><input data-campo="stock" type="number" min="0" step="1" aria-label="Stock de la pieza ${i+1}" value="${Number(p.stock)||0}"></td>
+      <td><input data-campo="src" aria-label="Imagen de la pieza ${i+1}" aria-describedby="panelMsg" value="${esc(p.src||'')}" placeholder="assets/..."></td>
+      <td class="chk"><input data-campo="recortar" type="checkbox" aria-label="Recortar imagen de la pieza ${i+1}" ${p.recortar?'checked':''}></td>
+      <td><button class="btn danger eliminar" data-eliminar="${i}" aria-label="Eliminar pieza ${esc(p.id)}">×</button></td>
     </tr>`).join('');
 
   $('tbody').querySelectorAll('[data-campo]').forEach(el => {
-    el.onchange = () => leerTabla();
+    el.onchange = () => { sucio = true; leerTabla(); };
   });
   $('tbody').querySelectorAll('[data-eliminar]').forEach(b => {
-    b.onclick = () => { datos.splice(Number(b.dataset.eliminar),1); pintar(); };
+    b.onclick = () => {
+      const p = datos[Number(b.dataset.eliminar)] || {};
+      if(!confirm('¿Eliminar la pieza ' + (p.id||'') + '?')) return;
+      datos.splice(Number(b.dataset.eliminar),1); sucio = true; pintar();
+    };
   });
   const total = datos.length;
   const agotados = datos.filter(p => Number(p.stock)<=0).length;
@@ -332,7 +377,7 @@ function pintar(){
 /** Llena el selector de "reemplazar imagen" solo con piezas que tienen `src`. */
 function pintarSelect(){
   $('piezaSelect').innerHTML = datos.filter(p => p.src).map(p =>
-    `<option value="${String(p.src).replace(/"/g,'&quot;')}">${String(p.nombre||p.id).replace(/"/g,'&quot;')} — ${String(p.src).replace(/"/g,'&quot;')}</option>`
+    `<option value="${esc(p.src)}">${esc(p.nombre||p.id)} — ${esc(p.src)}</option>`
   ).join('');
 }
 
@@ -352,58 +397,105 @@ function leerTabla(){
   pintarSelect();
 }
 
-/** Comprueba ID único, nombre, precio > 0 y categorías válidas antes de guardar. */
+/** Comprueba ID único, nombre, precio > 0, categorías y rutas antes de guardar. */
 function validar(){
   const ids = new Set();
   for(const p of datos){
-    if(!p.id || !p.nombre || !p.precio || p.precio<=0) return 'Toda pieza necesita ID, nombre y precio mayor a 0.';
+    p.id = String(p.id||'').trim(); p.nombre = String(p.nombre||'').trim();
+    p.src = String(p.src||'').trim();
+    if(!p.id || !p.nombre || !Number.isFinite(Number(p.precio)) || Number(p.precio)<=0) return 'Toda pieza necesita ID, nombre y precio mayor a 0.';
     if(ids.has(p.id)) return 'ID repetido: ' + p.id;
     ids.add(p.id);
     if(!TIPOS.includes(p.tipo)) return 'Tipo inválido en ' + p.id;
     if(!CATS.includes(p.cat)) return 'Categoría inválida en ' + p.id;
+    if(p.src && !PATH_RE.test(p.src)) return 'Ruta de imagen inválida en ' + p.id + ' (usa assets/nombre.png).';
   }
   return '';
+}
+/** Marca el primer campo problemático y lleva el foco hasta él. */
+function marcarInvalido(){
+  const tr = [...$('tbody').querySelectorAll('tr')].find(row => {
+    const p = datos[Number(row.dataset.i)] || {};
+    return !p.id || !p.nombre || !(Number(p.precio)>0) || !TIPOS.includes(p.tipo)
+      || !CATS.includes(p.cat) || (p.src && !PATH_RE.test(p.src));
+  });
+  if(!tr) return;
+  tr.querySelectorAll('[data-campo]').forEach(el => el.setAttribute('aria-invalid','true'));
+  tr.querySelector('input,select').focus();
 }
 
 /* ---- Acceso: guarda token/repo y descarga el inventario ---- */
 $('entrarBtn').onclick = async () => {
   const t = $('token').value.trim();
-  if(!t){ msg($('loginMsg'),'Pega tu token de GitHub.','error'); return; }
-  localStorage.setItem(TOKEN_KEY, t);
-  localStorage.setItem(REPO_KEY, repo());
+  campoError($('token'), 'tokenErr', t ? '' : 'Pega tu token de GitHub.');
+  let r;
+  try { r = repo(); campoError($('repo'), 'repoErr', ''); }
+  catch(e){ campoError($('repo'), 'repoErr', e.message); }
+  if(!t || !r){
+    msg($('loginMsg'),'Revisa los campos marcados.','error');
+    (!t ? $('token') : $('repo')).focus();
+    return;
+  }
+  token = t; // solo en memoria
+  try { localStorage.setItem(REPO_KEY, r); } catch(e){}
+  $('entrarBtn').disabled = true;
   msg($('loginMsg'),'Conectando…');
   try{
     await cargar();
+    $('token').value = ''; // no dejar el PAT a la vista tras entrar
     $('loginCard').classList.add('hidden');
     $('panelCard').classList.remove('hidden');
     $('fondoCard').classList.remove('hidden');
+    $('panelTitle').focus();
     msg($('panelMsg'),'','');
   }catch(e){
-    localStorage.removeItem(TOKEN_KEY);
+    token = '';
     msg($('loginMsg'),'No se pudo entrar: ' + e.message + '. Revisa el token y que tenga permiso Contents: read and write.','error');
+    $('token').focus();
+  }finally{
+    $('entrarBtn').disabled = false;
   }
 };
 
 /** Recarga desde GitHub: descarta cambios sin guardar y renueva el SHA. */
 $('recargarBtn').onclick = async () => {
-  try{ leerTabla(); await cargar(); msg($('panelMsg'),'Inventario recargado.','ok'); }
-  catch(e){ msg($('panelMsg'),'Error: ' + e.message,'error'); }
+  if(sucio && !confirm('Tienes cambios sin guardar. ¿Descartarlos y recargar el inventario?')) return;
+  try{
+    $('recargarBtn').disabled = true;
+    await cargar(); sucio = false;
+    msg($('panelMsg'),'Inventario recargado.','ok');
+  }catch(e){ msg($('panelMsg'),'Error: ' + e.message,'error'); }
+  finally{ $('recargarBtn').disabled = false; }
 };
 
-/** "Salir": borra el token guardado y vuelve a la pantalla de acceso. */
+/** "Salir": olvida el token y limpia cualquier imagen en proceso. */
 $('salirBtn').onclick = () => {
-  localStorage.removeItem(TOKEN_KEY);
+  if(sucio && !confirm('Tienes cambios sin guardar. ¿Salir de todos modos?')) return;
+  token = '';
   $('token').value = '';
+  resultadoBlob = null;
+  if(previewUrl){ URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  $('preview').textContent = '';
+  $('previewWrap').classList.add('hidden');
+  $('reemplazoDiv').classList.add('hidden');
+  $('nuevoDiv').classList.add('hidden');
+  $('descargarBtn').disabled = true;
+  $('fondoFile').value = '';
+  $('progresoDiv').classList.add('hidden');
+  msg($('fondoMsg'),''); msg($('nuevoMsg'),''); msg($('panelMsg'),'');
   $('panelCard').classList.add('hidden');
   $('fondoCard').classList.add('hidden');
   $('loginCard').classList.remove('hidden');
   msg($('loginMsg'),'','');
+  campoError($('token'),'tokenErr',''); campoError($('repo'),'repoErr','');
+  $('token').focus();
 };
 
 /** Agrega una fila provisional; el ID es temporal hasta que se guarde. */
 $('agregarBtn').onclick = () => {
   leerTabla();
   datos.push({ id:'nuevo'+Date.now().toString().slice(-4), nombre:'Nueva pieza', tipo:'aretes', cat:'oro', precio:100, stock:1, src:'', recortar:false });
+  sucio = true;
   pintar();
 };
 
@@ -415,7 +507,8 @@ $('agregarBtn').onclick = () => {
 $('guardarBtn').onclick = async () => {
   leerTabla();
   const error = validar();
-  if(error){ msg($('panelMsg'),error,'error'); return; }
+  if(error){ msg($('panelMsg'),error,'error'); marcarInvalido(); return; }
+  $('guardarBtn').disabled = true;
   msg($('panelMsg'),'Guardando…');
   const body = {
     message: 'Actualizar inventario desde el panel de Solenna',
@@ -433,9 +526,12 @@ $('guardarBtn').onclick = async () => {
     }
     const j = await r.json();
     sha = j.content.sha;
-    msg($('panelMsg'),'✅ Guardado. La web se actualiza en ~1 minuto.','ok');
+    sucio = false;
+    msg($('panelMsg'),'Guardado. La web se actualiza en ~1 minuto.','ok');
   }catch(e){
     msg($('panelMsg'),'No se pudo guardar: ' + e.message,'error');
+  }finally{
+    $('guardarBtn').disabled = false;
   }
 };
 
@@ -495,8 +591,8 @@ function slugDe(texto){
     .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32) || 'joya';
 }
 /** ID nuevo con prefijo por tipo (a/c/r/p) y número consecutivo, p. ej. `c07`. */
-function siguienteId(){
-  const nums = datos.map(p => parseInt(String(p.id||'').replace(/^\D+/,''),10)).filter(n => Number.isFinite(n));
+function siguienteId(lista = datos){
+  const nums = lista.map(p => parseInt(String(p.id||'').replace(/^\D+/,''),10)).filter(n => Number.isFinite(n));
   const next = Math.max(0, ...nums) + 1;
   const pref = { aretes:'a', collar:'c', anillo:'r', pulsera:'p' }[$('nuevoTipo').value] || 'p';
   return pref + String(next).padStart(2,'0');
@@ -512,11 +608,13 @@ function prepararNuevo(archivo){
 }
 /** Busca un nombre de archivo que no exista: agrega -2, -3, ... antes de la extensión. */
 async function rutaLibre(path){
+  // Base y extensión se separan una sola vez para no generar `-2-3-4.png`.
+  const m = path.match(/^(.*?)(\.[A-Za-z0-9]+)$/) || [path, path, ''];
   for (let n=0; n<10; n++){
-    const r = await fetch(`https://api.github.com/repos/${repo()}/contents/${path}?ref=${BRANCH}`, { headers: headers() });
-    if (r.status === 404) return path;
-    if (!r.ok) throw new Error('No se pudo revisar ' + path);
-    path = path.replace(/(\.\w+)$/, `-${n+2}$1`);
+    const candidato = n === 0 ? path : `${m[1]}-${n+1}${m[2]}`;
+    const r = await fetch(`https://api.github.com/repos/${repo()}/contents/${candidato}?ref=${BRANCH}`, { headers: headers() });
+    if (r.status === 404) return candidato;
+    if (!r.ok) throw new Error('No se pudo revisar ' + candidato);
   }
   throw new Error('No encontré un nombre de archivo libre');
 }
@@ -615,7 +713,7 @@ $('reemplazarBtn').onclick = async () => {
 /**
  * Alta completa: sube el PNG a `assets/`, vuelve a leer `catalogo.json` para
  * tomar su SHA fresco, agrega la pieza con ID nuevo y guarda el catálogo.
- * Se usa una copia local (`locales`) para no perder cambios si falla la subida.
+ * El catálogo se relee antes del PUT para no sobrescribir ediciones ajenas.
  */
 $('crearProductoBtn').onclick = async () => {
   if (!resultadoBlob){ msg($('nuevoMsg'),'Primero quita el fondo a una foto.','error'); return; }
@@ -623,12 +721,15 @@ $('crearProductoBtn').onclick = async () => {
   const tipo = $('nuevoTipo').value;
   const material = $('nuevoMaterial').value;
   const precio = Number($('nuevoPrecio').value);
-  if (!nombre){ msg($('nuevoMsg'),'Escribe un nombre para la pieza.','error'); return; }
-  if (!precio || precio <= 0){ msg($('nuevoMsg'),'Pon un precio mayor a 0.','error'); return; }
+  campoError($('nuevoNombre'), 'nombreErr', nombre ? '' : 'Escribe un nombre.');
+  campoError($('nuevoPrecio'), 'precioErr', precio > 0 ? '' : 'Pon un precio mayor a 0.');
+  if (!nombre || !(precio > 0)){
+    msg($('nuevoMsg'),'Revisa los campos marcados.','error');
+    (!nombre ? $('nuevoNombre') : $('nuevoPrecio')).focus();
+    return;
+  }
   if (!TIPOS.includes(tipo) || !CATS.includes(material)){ msg($('nuevoMsg'),'Revisa la categoría y el material.','error'); return; }
 
-  leerTabla();
-  const locales = datos.map(p => ({ ...p }));
   $('crearProductoBtn').disabled = true;
   msg($('nuevoMsg'),'Subiendo imagen a GitHub…');
   try{
@@ -646,21 +747,25 @@ $('crearProductoBtn').onclick = async () => {
     const catR = await fetch(`https://api.github.com/repos/${repo()}/contents/${FILE}?ref=${BRANCH}`, { headers: headers() });
     if (!catR.ok) throw await fallo(catR);
     const catJ = await catR.json();
+    // Se agrega al catálogo recién leído: usar `datos` aquí borraría cambios
+    // hechos por otra persona desde que este panel inició sesión.
+    const frescos = validarFormato(JSON.parse(b64decode(catJ.content)));
 
-    const id = siguienteId();
-    locales.push({ id, nombre, tipo, cat:material, precio, stock:1, src:path, recortar:false });
+    const id = siguienteId(frescos);
+    frescos.push({ id, nombre, tipo, cat:material, precio, stock:1, src:path, recortar:false });
     const saveR = await fetch(`https://api.github.com/repos/${repo()}/contents/${FILE}`, {
       method:'PUT', headers: headers(),
       body: JSON.stringify({
         message: 'Agregar pieza desde el panel de Solenna',
-        content: b64encode(JSON.stringify(locales, null, 2)),
+        content: b64encode(JSON.stringify(frescos, null, 2)),
         sha: catJ.sha,
         branch: BRANCH
       })
     });
     if (!saveR.ok) throw await fallo(saveR);
     sha = (await saveR.json()).content.sha;
-    datos = locales;
+    datos = frescos;
+    sucio = false;
     pintar();
     msg($('nuevoMsg'), `✅ "${nombre}" agregada como ${id}.`, 'ok');
     msg($('panelMsg'), `✅ Producto ${id} agregado al catálogo.`, 'ok');
@@ -672,10 +777,10 @@ $('crearProductoBtn').onclick = async () => {
   }
 };
 
-/* Arranque: precargar token/repo guardados, pero sin entrar automáticamente
-   (así nadie descarga el inventario solo por abrir la página). */
-$('token').value = localStorage.getItem(TOKEN_KEY) || '';
+/* Arranque: se recuerda solo el repo; el token siempre se pide de nuevo para
+   que no quede en localStorage ni a la vista al abrir la página. */
 $('repo').value = localStorage.getItem(REPO_KEY) || $('repo').value;
+})();
 </script>
 </body>
 </html>
